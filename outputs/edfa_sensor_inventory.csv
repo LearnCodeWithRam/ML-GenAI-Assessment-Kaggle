@@ -1,0 +1,22 @@
+asset_type,sensor,count,non_null_frac,min,max,n_distinct,classification,note
+EDFA,EDFA Address,47484,0.4112,2.0,255.0,2,config,Check: config value changed across rows/assets
+EDFA,EDFA Index,46362,0.4015,0.0,0.0,1,config,
+EDFA,Input Power Threshold (PIN),50331,0.4359,-9.0,-9.0,1,config,
+EDFA,Output Power Threshold (PIN),46540,0.4031,4.0,12.0,2,config,Check: config value changed across rows/assets
+EDFA,Uptime (hardware),50744,0.4395,0.0,0.0,1,config,
+EDFA,Uptime (network),48722,0.422,30598314.0,34349393.0,47929,config,Check: config value changed across rows/assets
+EDFA,ICMP loss,92397,0.8002,0.0,100.0,4,network,
+EDFA,ICMP ping,92357,0.7999,0.0,1.0,2,network,
+EDFA,ICMP response time,89368,0.774,0.0,0.478095,1602,network,
+EDFA,SNMP agent availability,94811,0.8211,0.0,1.0,2,network,
+EDFA,EDFA Case Temperature,45140,0.3909,28.3,41.8,136,telemetry,
+EDFA,Input Power (PIN),45348,0.3927,0.0,1.7,11,telemetry,
+EDFA,Output Power (POUT),47127,0.4081,7.0,15.0,4,telemetry,
+EDFA,Pump1 Current,44522,0.3856,1.0,176.45598609615337,566,telemetry,
+EDFA,Pump1 Itec,46337,0.4013,1.0,423.5,155,telemetry,
+EDFA,Pump1 Power,45843,0.397,1.0,156.0,11,telemetry,
+EDFA,Pump1 Temperature,47560,0.4119,24.98635325522578,34.68109890837899,420,telemetry,
+EDFA,Pump2 Current,46372,0.4016,-11.858115351366605,10.39069490638333,372,telemetry,
+EDFA,Pump2 Itec,47694,0.4131,0.0,0.0,1,telemetry,
+EDFA,Pump2 Power,47794,0.4139,-18.75563004835524,7.415983575723316,237,telemetry,
+EDFA,Pump2 Temperature,48819,0.4228,-11.853734109820536,11.655449864029318,467,telemetry,

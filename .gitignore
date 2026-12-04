@@ -1,0 +1,14 @@
+# Never commit raw confidential Commtel telemetry files
+data/
+*.json
+edfa_anomalies_f.csv
+sfp_anomalies_f.csv
+EDFA_data.csv
+SFP_data.csv
+
+# Python / Jupyter temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
