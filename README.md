@@ -71,11 +71,16 @@ In this assessment, I analysed real optical telemetry from two **EDFAs** (`1,273
 
 ## AI Assistant Disclosure
 
-Per assessment guidelines, I used an AI coding assistant (**Antigravity / Gemini**) to:
-- Speed up boilerplate Python/pandas data-wrangling code, Matplotlib plotting templates, and regex parsing helpers.
-- Double-check edge cases in timestamp alignment, sentinel masking order, and label-free synthetic fault evaluation.
+Per the assessment guidelines on transparent AI use, I used **Google Gemini (via the Antigravity coding assistant)** in an assistive capacity while keeping full ownership of every engineering choice and conclusion:
 
-All analytical framing, threshold choices, data inspections, interpretations, and engineering decisions were verified directly against the telemetry outputs and plots.
+- **What I used the AI assistant for:**
+  - Drafting and refactoring Python/pandas boilerplate for long-to-wide pivoting, regex parsing of SFP sensor names, and Matplotlib diagnostic plotting.
+  - Reviewing edge-case handling (such as `format="mixed"` timestamp parsing, masking sentinels before short-gap interpolation, and guarding against flatlined sensors like `Pump1 Current` on EDFA `7a1d09b1`).
+  - Structuring and editing the Markdown documentation (`README.md`, `insights.md`, and `decision_log.md`) into plain, readable English.
+- **What I verified and own:**
+  - I executed the full pipeline end-to-end on the raw telemetry files, inspected all generated tables and figures, selected and justified all thresholds/windows/features, and verified every reported number directly from the actual outputs.
+  - I understand every line of code and modeling trade-off in this repository and am prepared to explain every decision in the follow-up review call.
+  - **Confidentiality respected:** No raw proprietary telemetry files were uploaded to any public service, and raw CSV/JSON files remain excluded from version control via `.gitignore`.
 
 ---
 
