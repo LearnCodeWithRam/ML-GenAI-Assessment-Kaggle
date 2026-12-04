@@ -1,7 +1,5 @@
 # Maintenance Insights Summary (Part C)
 
-*Generated from full end-to-end run (0.48 minutes).*
-
 ## Key Quantified Observations
 - **Flat/Constant Telemetry:** On EDFA `7a1d09b1-f21`, `Pump1 Current` stayed completely constant at `66.8` across all `5516` valid 5-minute bins.
 - **Long-Term Trend (EDFA `010147e2-a40`):** `Pump1 Current` moved from `167.2` (2026-02-16) to `162.674` (2026-03-31), a `-2.71%` shift.

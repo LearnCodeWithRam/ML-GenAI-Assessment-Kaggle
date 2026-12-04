@@ -1,8 +1,7 @@
 # Predictive Maintenance on EDFA & SFP Telemetry
 
-**Role Assessment:** AI/ML Engineer II, Solutions R&D — Commtel Networks  
-**Environment:** Python 3.10+, offline, laptop CPU only (`0.40 minutes` end-to-end on `5.58 million` raw rows)  
-**Total Time Spent:** ~9 hours across Parts A–E  
+**Environment:** Python 3.10+, offline, CPU only
+
 
 ---
 

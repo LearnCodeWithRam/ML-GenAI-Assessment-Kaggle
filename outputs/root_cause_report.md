@@ -1,4 +1,4 @@
-# Plain-English Root-Cause Report (Part D)
+# Root-Cause Report (Part D)
 
 ## EDFA `010147e2-a40f-5bc9-9e67-87cba7615992`
 - **Learned healthy baseline:** `Pump1 Current = 0.09 + (Output Power (POUT): +8.052, Input Power (PIN): -0.065, Pump1 Temperature: +1.849, EDFA Case Temperature: -0.002)` (MAD spread `0.25 mA`)
