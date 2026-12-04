@@ -1,0 +1,828 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-voto6pri"> <head><meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/docs/_astro/ClientRouter.astro_astro_type_script_index_0_lang.ClxPsbJK.js"></script> <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Fields | Pydantic Docs</title><link rel="canonical" href="https://pydantic.dev/docs/validation/2.10/concepts/fields/"/><link rel="sitemap" href="/docs/sitemap.xml"/><link rel="shortcut icon" href="/docs/favicon.png" type="image/png"/><meta name="generator" content="Astro v7.4.4"/><meta name="generator" content="Starlight v0.41.11"/><meta property="og:title" content="Fields"/><meta property="og:type" content="article"/><meta property="og:url" content="https://pydantic.dev/docs/validation/2.10/concepts/fields/"/><meta property="og:locale" content="en"/><meta property="og:site_name" content="Pydantic Docs"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://pydantic.dev/docs/og/validation/2.10/concepts/fields.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://pydantic.dev/docs/og/validation/2.10/concepts/fields.png"/> <meta data-pagefind-filter="source[content]" content="validation"> <script type="module">document.addEventListener(`astro:page-load`,()=>{document.querySelectorAll(`form[action*="customerioforms.com"]`).forEach(e=>{let t=new URL(e.action);t.searchParams.set(`success_url`,window.location.href),e.action=t.toString()})});</script> <script type="module" src="/docs/_astro/Head.astro_astro_type_script_index_1_lang.B6HQ0U4W.js"></script> <script type="module" src="/docs/_astro/Head.astro_astro_type_script_index_2_lang.D4yPZ-w2.js"></script> <script type="module" src="/docs/_astro/Head.astro_astro_type_script_index_3_lang.CJyAELRF.js"></script> <script type="module">var e=1;function t(e){if(!e||!/^\d+$/.test(e))return;let t=Number(e);return Number.isSafeInteger(t)&&t>0?t:void 0}function n(e){return`Show ${e} more ${e===1?`line`:`lines`}`}function r(e){return Array.from(e.querySelectorAll(`:scope > .line`))}function i(e,t,n){for(let r of e.slice(t))n?r.setAttribute(`inert`,``):r.removeAttribute(`inert`)}function a(e,t,n){let r=t[n-1];if(!r)return;let i=e.getBoundingClientRect().top,a=r.getBoundingClientRect().bottom,o=Number.parseFloat(getComputedStyle(e.querySelector(`code`)).paddingBottom);e.style.setProperty(`--code-collapse-preview-height`,`${Math.ceil(a-i+o)}px`)}function o(t,r){let i=document.createElement(`button`);return i.type=`button`,i.className=`code-collapse-button`,i.setAttribute(`aria-expanded`,`false`),t.id||=`code-preview-${e++}`,i.setAttribute(`aria-controls`,t.id),i.innerHTML=`<span>${n(r)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>`,i}function s(e){let t=e.closest(`figure.code-frame`);if(t)return t.classList.add(`code-collapsible`),t;let n=document.createElement(`figure`);return n.className=`code-frame code-collapsible code-frame-collapsible-plain`,e.before(n),n.append(e),n}function c(e){if(e.dataset.collapseInitialized===`true`)return;let c=t(e.dataset.collapseAfter),l=e.querySelector(`:scope > code`),u=l?r(l):[];if(!c||!l||u.length<=c)return;e.dataset.collapseInitialized=`true`;let d=s(e),f=o(e,u.length-c),p=f.querySelector(`span`);d.classList.add(`code-collapse-ready`),e.after(f),i(u,c,!0);let m=()=>a(e,u,c);if(m(),typeof ResizeObserver<`u`){let e=new ResizeObserver(m);e.observe(l),document.addEventListener(`astro:before-swap`,()=>e.disconnect(),{once:!0})}f.addEventListener(`click`,()=>{let e=d.classList.toggle(`is-expanded`);f.setAttribute(`aria-expanded`,String(e)),i(u,c,!e),p.textContent=e?`Show less`:n(u.length-c)})}function l(e=document){e.querySelectorAll(`pre[data-collapse-after]`).forEach(c)}typeof document<`u`&&(l(),document.addEventListener(`astro:page-load`,()=>l()));</script> <script type="module">var e=`sl-sidebar-state`;function t(){return document.querySelector(`sl-sidebar-state-persist`)}function n(){return document.getElementById(`starlight__sidebar`)}function r(t){try{let n=JSON.parse(sessionStorage.getItem(e)||`{}`);if(n.hash===t&&Array.isArray(n.open))return n}catch{}return null}function i(){let r=t(),i=n();if(!r)return;let a=r.dataset.hash||``,o=[];r.querySelectorAll(`sl-sidebar-restore`).forEach(e=>{let t=parseInt(e.dataset.index||``),n=e.closest(`details`);!isNaN(t)&&n&&(o[t]=n.open)});try{sessionStorage.setItem(e,JSON.stringify({hash:a,open:o,scroll:i?.scrollTop||0}))}catch{}}function a(){if(!matchMedia(`(min-width: 50em)`).matches)return;let e=t();if(!e)return;let n=r(e.dataset.hash||``);if(!n)return;e.querySelectorAll(`sl-sidebar-restore`).forEach(e=>{let t=parseInt(e.dataset.index||``),r=e.closest(`details`);r&&typeof n.open[t]==`boolean`&&(r.open=n.open[t])});let i=e.querySelector(`[aria-current="page"]`);if(!i)return;let a=i.parentElement;for(;a&&a!==e;)a instanceof HTMLDetailsElement&&(a.open=!0),a=a.parentElement}document.addEventListener(`astro:before-swap`,()=>i()),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&i()}),addEventListener(`pagehide`,()=>i()),document.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`);t&&t.closest(`sl-sidebar-state-persist`)&&requestAnimationFrame(()=>i())}),document.addEventListener(`astro:after-swap`,()=>a()),document.addEventListener(`astro:page-load`,()=>{if(!matchMedia(`(min-width: 50em)`).matches)return;let e=n(),i=t();if(!e||!i)return;let a=r(i.dataset.hash||``);a&&(e.scrollTop=a.scroll);let o=e.querySelector(`[aria-current="page"]`);if(!o)return;let s=e.getBoundingClientRect(),c=o.getBoundingClientRect();if(c.top>=s.top&&c.bottom<=s.bottom)return;let l=c.top-s.top-s.height/2+c.height/2;e.scrollTop+=l});</script> <script type="module" src="/docs/_astro/Head.astro_astro_type_script_index_6_lang.qvpdlAua.js"></script> <script type="module">var e=`AW-17553527169`,t=`AT.BE.BG.HR.CY.CZ.DK.EE.FI.FR.DE.GR.HU.IE.IT.LV.LT.LU.MT.NL.PL.PT.RO.SK.SI.ES.SE.IS.LI.NO.GB.CH`.split(`.`),n=new Set([`pydantic.dev`,`www.pydantic.dev`]),r={region:t,ad_storage:`denied`,ad_user_data:`denied`,ad_personalization:`denied`},i=(e,t)=>n.has(e)&&!t,a=()=>typeof navigator<`u`&&navigator.globalPrivacyControl===!0,o=()=>typeof window<`u`&&i(window.location.host,a()),s=!1;(()=>{if(s||(s=!0,!o()))return;let t=window;t.dataLayer=t.dataLayer||[];let n=function(){t.dataLayer.push(arguments)};t.gtag=n,n(`consent`,`default`,r),n(`js`,new Date),n(`config`,e);let i=document.createElement(`script`);i.async=!0,i.src=`https://www.googletagmanager.com/gtag/js?id=${e}`,document.head.appendChild(i)})();var c=!1;document.addEventListener(`astro:page-load`,()=>{if(!c){c=!0;return}if(!o())return;let t=window;t.gtag&&t.gtag(`config`,e,{page_path:window.location.pathname+window.location.search})});</script> <script async src="/flarelytics/client.js"></script><script>
+(function () {
+  var stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+  var selected = stored === 'dark' || stored === 'light' ? stored : 'auto';
+  var effective = selected === 'auto'
+    ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : selected;
+  document.documentElement.dataset.theme = effective;
+  document.documentElement.dataset.themeToggle = selected;
+})();
+</script><link rel="stylesheet" href="/docs/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/docs/_astro/search-dialog.BEhYczXC.css"><link rel="stylesheet" href="/docs/_astro/common.CoGRCWwe.css"><style>@layer starlight.components{svg:where(.astro-os76zgf5){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+@layer starlight.components{starlight-tabs:where(.astro-zeoyqt42){display:block}.tablist-wrapper:where(.astro-zeoyqt42){overflow-x:auto}:where(.astro-zeoyqt42)[role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab:where(.astro-zeoyqt42){display:flex}.tab:where(.astro-zeoyqt42)>:where(.astro-zeoyqt42)[role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab:where(.astro-zeoyqt42) :where(.astro-zeoyqt42)[role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-zeoyqt42)~[role=tabpanel]{margin-top:1rem}}
+</style><link rel="stylesheet" href="/docs/_astro/EnterpriseSupportCta.D3Hn1-ev.css"><script type="module" src="/docs/_astro/page.DxxK05Nl.js"></script><style>.annotated-code:where(.astro-fypcbrun){margin:1rem 0}.annotated-code:where(.astro-fypcbrun) .annotation-marker{all:unset;color:var(--sl-color-accent);cursor:pointer;user-select:none;vertical-align:middle;justify-content:center;align-items:center;margin-left:.25em;transition:opacity .15s;display:inline-flex;position:relative;top:-1px;left:-8px}.annotated-code:where(.astro-fypcbrun) .annotation-marker svg{width:1.6em;height:1.6em}.annotated-code:where(.astro-fypcbrun) .annotation-marker:hover{opacity:.8}.annotated-code:where(.astro-fypcbrun) .annotation-marker:focus-visible{outline:2px solid var(--sl-color-accent);outline-offset:2px}.annotation-popover:where(.astro-fypcbrun){border:1px solid var(--sl-color-gray-5);background:var(--sl-color-bg-nav);border-radius:.5rem;max-width:min(400px,100vw - 32px);padding:0;box-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a}.annotation-popover:where(.astro-fypcbrun)::backdrop{background:0 0}.annotation-popover-content:where(.astro-fypcbrun){font-size:var(--sl-text-sm);color:var(--sl-color-text);padding:.75rem 1rem;line-height:1.6}.annotation-popover-content:where(.astro-fypcbrun) p{margin:0}.annotation-popover-content:where(.astro-fypcbrun) p+p{margin-top:.5em}.annotation-popover-content:where(.astro-fypcbrun) a{color:var(--sl-color-text-accent);text-decoration:underline}.annotation-popover-content:where(.astro-fypcbrun) code{background:var(--sl-color-gray-6);border-radius:.25rem;padding:.1em .3em;font-size:.9em}
+</style></head> <body class="astro-voto6pri"> <a class="sl-skip-link astro-nvqu7hi4" href="#_top">Skip to content</a> <div class="page sl-flex astro-yp5ojevj"> <header class="header astro-yp5ojevj"><div class="header-inner astro-nen7h5rs"> <div class="primary-row astro-nen7h5rs"> <div class="title-wrapper astro-nen7h5rs"> <div class="site-title sl-flex astro-hen6hmfb"> <a class="brand-link astro-hen6hmfb" href="https://pydantic.dev/" aria-label="Pydantic home"> <svg class="logo astro-hen6hmfb" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 605 120" aria-hidden="true"> <path fill="currentColor" d="M178.25 93.2v-76h32.665c7.04 0 12.485 2.065 16.33 6.2 3.85 4.14 5.775 9.695 5.775 16.665 0 6.97-1.925 12.52-5.775 16.66-3.85 4.135-9.29 6.205-16.33 6.205H190.55V93.2h-12.3Zm12.3-41.05h19.6c3.125 0 5.55-.8 7.3-2.395 1.74-1.67 2.61-4.03 2.61-7.08V37.45c0-3.05-.87-5.37-2.615-6.97-1.74-1.67-4.17-2.5-7.295-2.5h-19.6v24.17Zm89.835-15.575h11.43l-23.845 67.84c-.65 1.885-1.415 3.485-2.285 4.79a9.895 9.895 0 0 1-2.94 3.265 9.846 9.846 0 0 1-4.03 1.85c-1.6.44-3.485.655-5.66.655h-6.86v-9.69h9.58l3.265-9.58-20.58-59.13h11.87l11.325 33.32L264.92 82.2h.55l3.59-12.3 11.325-33.325Zm56.185 47.26h-.545a15.682 15.682 0 0 1-6.1 7.84c-2.755 1.885-6.02 2.83-9.8 2.83-7.185 0-12.735-2.575-16.655-7.73-3.92-5.225-5.88-12.52-5.88-21.885 0-9.365 1.96-16.625 5.88-21.78 3.92-5.225 9.47-7.84 16.655-7.84 3.775 0 7.045.945 9.8 2.83 2.835 1.815 4.865 4.43 6.1 7.84h.545V12.62h11.87V93.2h-11.87v-9.365Zm-12.85.435c3.63 0 6.68-.87 9.15-2.615 2.465-1.81 3.7-4.17 3.7-7.075V55.195c0-2.9-1.235-5.225-3.7-6.965-2.47-1.815-5.52-2.725-9.15-2.725-4.135 0-7.44 1.345-9.91 4.03-2.465 2.615-3.7 6.1-3.7 10.45v9.8c0 4.36 1.235 7.88 3.7 10.565 2.47 2.615 5.775 3.92 9.91 3.92Zm83.19 8.93c-3.12 0-5.515-.87-7.185-2.61-1.67-1.815-2.685-4.1-3.05-6.86h-.545c-1.09 3.555-3.085 6.24-5.99 8.055-2.9 1.815-6.425 2.725-10.56 2.725-5.88 0-10.415-1.525-13.61-4.575-3.12-3.05-4.685-7.15-4.685-12.3 0-5.665 2.035-9.915 6.1-12.745 4.135-2.83 10.16-4.25 18.075-4.25h10.235v-4.785c0-3.485-.945-6.17-2.83-8.06-1.89-1.885-4.83-2.83-8.82-2.83-3.34 0-6.06.725-8.165 2.175-2.11 1.45-3.885 3.305-5.34 5.555l-7.075-6.425a22.24 22.24 0 0 1 7.95-7.84c3.41-2.1 7.875-3.155 13.39-3.155 7.335 0 12.96 1.7 16.88 5.115 3.92 3.415 5.88 8.315 5.88 14.7v28.42h5.99v9.69h-6.645Zm-23.95-7.73c3.7 0 6.75-.8 9.14-2.395 2.4-1.67 3.6-3.885 3.6-6.64v-8.17h-10.025c-8.2 0-12.3 2.54-12.3 7.625v1.96c0 2.54.835 4.465 2.5 5.77 1.745 1.235 4.105 1.85 7.085 1.85Zm42.245 7.73V36.58h11.87v9.365h.545a18.87 18.87 0 0 1 5.55-7.625c2.54-2.03 5.99-3.05 10.35-3.05 5.8 0 10.3 1.925 13.5 5.775 3.265 3.775 4.9 9.185 4.9 16.225V93.2h-11.87V58.8c0-8.86-3.56-13.285-10.67-13.285-1.525 0-3.05.215-4.575.65-1.45.365-2.76.95-3.92 1.745a9.502 9.502 0 0 0-2.83 3.05c-.65 1.23-.98 2.685-.98 4.35v37.9H425.2l.005-.01Zm78.835 0c-4.14 0-7.26-1.05-9.365-3.155-2.105-2.18-3.16-5.225-3.16-9.15v-34.62H482.7V36.58h4.79c1.96 0 3.3-.435 4.025-1.305.8-.87 1.2-2.29 1.2-4.25V21.12h10.67v15.46h11.87v9.69h-11.87v37.24h11v9.69H504.04Zm30.055-66.75c-2.47 0-4.285-.58-5.445-1.74-1.09-1.16-1.635-2.65-1.635-4.465v-1.85c0-1.815.545-3.3 1.635-4.465 1.16-1.16 2.975-1.745 5.445-1.745 2.465 0 4.245.585 5.335 1.745 1.09 1.16 1.635 2.65 1.635 4.465v1.85c0 1.815-.545 3.3-1.635 4.465-1.09 1.16-2.87 1.74-5.335 1.74Zm-5.99 10.13h11.87V93.2h-11.87V36.58Zm50.74 57.93c-4.065 0-7.695-.69-10.885-2.07a21.88 21.88 0 0 1-8.06-5.88 27.68 27.68 0 0 1-5.01-9.365c-1.16-3.7-1.74-7.8-1.74-12.3 0-4.5.58-8.57 1.74-12.2 1.165-3.7 2.835-6.825 5.01-9.365a21.352 21.352 0 0 1 8.06-5.99c3.19-1.375 6.82-2.065 10.885-2.065 5.665 0 10.31 1.27 13.94 3.81a21.959 21.959 0 0 1 7.95 10.125l-9.8 4.575a11.846 11.846 0 0 0-4.25-6.205c-1.96-1.6-4.57-2.4-7.84-2.4-4.355 0-7.655 1.38-9.905 4.14-2.18 2.685-3.27 6.205-3.27 10.56v10.13c0 4.35 1.09 7.91 3.27 10.67 2.25 2.685 5.55 4.03 9.905 4.03 3.485 0 6.245-.835 8.28-2.505 2.105-1.745 3.77-4.03 5.005-6.86l9.04 4.79c-1.89 4.65-4.72 8.2-8.495 10.67-3.775 2.47-8.385 3.7-13.83 3.7v.005Z" class="astro-hen6hmfb"></path> <path fill="#E520E9" d="M137.385 90.65 73.515 2.075c-2.01-2.765-6.645-2.765-8.635 0L1.01 90.65a5.335 5.335 0 0 0 2.65 8.175l63.87 20.91h.01a5.303 5.303 0 0 0 3.3 0h.01l63.87-20.91a5.278 5.278 0 0 0 3.4-3.415 5.263 5.263 0 0 0-.75-4.76h.015ZM69.2 14.28l25.6 35.505-23.94-7.835c-.185-.06-.38-.05-.565-.095a3.502 3.502 0 0 0-.55-.09c-.185-.025-.36-.095-.545-.095-.185 0-.355.07-.54.095a4.245 4.245 0 0 0-.55.09c-.19.035-.385.035-.555.095L43.76 49.74l-.15.05 25.6-35.51h-.01ZM33.03 64.45l27.87-9.13 2.975-.97v52.99l-49.97-16.365L33.03 64.45Zm41.5 42.88V54.35l30.845 10.1L124.5 90.96l-49.975 16.37h.005Z" class="astro-hen6hmfb"></path> </svg> </a> <span class="breadcrumb-separator astro-hen6hmfb" aria-hidden="true">/</span> <a class="docs-breadcrumb astro-hen6hmfb" href="/docs/">
+Docs
+<span class="sr-only astro-hen6hmfb" translate="no">Pydantic Docs</span> </a> </div> </div> <nav class="library-nav astro-nen7h5rs" aria-label="Libraries"> <a class="library-nav-link active-library-link astro-nen7h5rs" href="/docs/validation/latest/get-started/"> Pydantic Validation </a><a class="library-nav-link astro-nen7h5rs" href="/docs/ai/"> Pydantic AI </a><a class="library-nav-link astro-nen7h5rs" href="/docs/logfire/"> Pydantic Logfire </a> <a class="library-nav-link wide-library-link astro-nen7h5rs" href="/docs/httpx2/get-started/"> HTTPX2 </a><a class="library-nav-link wide-library-link astro-nen7h5rs" href="/docs/monty/get-started/"> Monty </a> <details class="more-library-control astro-nen7h5rs"> <summary class="more-library-btn astro-nen7h5rs" aria-controls="more-library-menu">
+More
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-chevron-down more-library-chevron astro-nen7h5rs"> <path d="m6 9 6 6 6-6"></path>  </svg> </summary> <div id="more-library-menu" class="more-library-menu astro-nen7h5rs"> <a class="more-library-link astro-nen7h5rs" href="/docs/httpx2/get-started/"> HTTPX2 </a><a class="more-library-link astro-nen7h5rs" href="/docs/monty/get-started/"> Monty </a> </div> </details> </nav> <div class="ml-auto flex min-w-0 items-center gap-2 self-center astro-nen7h5rs"> <div class="header-search astro-nen7h5rs"><site-search data-current-lib="validation" class="astro-ac66eqjo"> <button data-open-modal aria-label="Search" aria-keyshortcuts="Control+K" disabled class="astro-ac66eqjo"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-search astro-ac66eqjo"> <path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle>  </svg> <span class="search-label astro-ac66eqjo" aria-hidden="true">Search</span> <kbd aria-hidden="true" class="astro-ac66eqjo"> <span class="platform-key astro-ac66eqjo">Ctrl</span>K
+</kbd> </button> <dialog aria-label="Search" class="astro-ac66eqjo"> <div class="dialog-frame astro-ac66eqjo"> <div class="search-dialog-inner astro-ac66eqjo" data-search-dialog> <div class="search-header astro-ac66eqjo"> <div class="search-input-wrapper astro-ac66eqjo"> <svg class="search-icon astro-ac66eqjo" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8" class="astro-ac66eqjo"></circle> <line x1="21" y1="21" x2="16.65" y2="16.65" class="astro-ac66eqjo"></line> </svg> <input data-search-input type="search" placeholder="Search documentation..." autocomplete="off" class="astro-ac66eqjo"> <button data-search-clear class="search-clear astro-ac66eqjo" aria-label="Clear search" hidden></button> </div> <div class="filter-bar astro-ac66eqjo"> <label class="filter-checkbox astro-ac66eqjo"> <input data-library-slug="validation" data-library-label="Pydantic Validation" type="checkbox" checked class="astro-ac66eqjo"> <span class="astro-ac66eqjo">Pydantic Validation</span> </label><label class="filter-checkbox astro-ac66eqjo"> <input data-library-slug="ai" data-library-label="Pydantic AI" type="checkbox" checked class="astro-ac66eqjo"> <span class="astro-ac66eqjo">Pydantic AI</span> </label><label class="filter-checkbox astro-ac66eqjo"> <input data-library-slug="logfire" data-library-label="Pydantic Logfire" type="checkbox" checked class="astro-ac66eqjo"> <span class="astro-ac66eqjo">Pydantic Logfire</span> </label><label class="filter-checkbox astro-ac66eqjo"> <input data-library-slug="httpx2" data-library-label="HTTPX2" type="checkbox" checked class="astro-ac66eqjo"> <span class="astro-ac66eqjo">HTTPX2</span> </label><label class="filter-checkbox astro-ac66eqjo"> <input data-library-slug="monty" data-library-label="Monty" type="checkbox" checked class="astro-ac66eqjo"> <span class="astro-ac66eqjo">Monty</span> </label> </div> </div> <div class="search-results astro-ac66eqjo"> <div data-search-result-count class="search-result-count astro-ac66eqjo" aria-live="polite" hidden></div> <div data-search-status class="search-status astro-ac66eqjo" role="status" hidden></div> <div data-search-result-list class="search-result-list astro-ac66eqjo"></div> </div> </div> </div> </dialog> </site-search><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.qx3W0rfV.js"></script></div> <a class="header-github astro-nen7h5rs" href="https://github.com/pydantic/pydantic" target="_blank" rel="noopener" title="pydantic/pydantic on GitHub" aria-label="pydantic/pydantic on GitHub"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="astro-nen7h5rs"> <path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path> </svg> </a> <div class="header-theme astro-nen7h5rs"><theme-toggle class="astro-phv4pw7f"> <button aria-label="Toggle theme" type="button" class="astro-phv4pw7f"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-moon icon-dark astro-phv4pw7f"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun icon-light astro-phv4pw7f"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun-moon icon-auto astro-phv4pw7f"> <path d="M12 2v2"></path><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path><path d="M16 12a4 4 0 0 0-4-4"></path><path d="m19 5-1.256 1.256"></path><path d="M20 12h2"></path>  </svg> </button> </theme-toggle><script type="module">var e=`starlight-theme`,t=[`light`,`dark`,`auto`],n=()=>matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`,r=()=>{let t=typeof localStorage<`u`&&localStorage.getItem(e);return t===`dark`||t===`light`||t===`auto`?t:`auto`},i={light:`Switch to dark mode`,dark:`Switch to system preference`,auto:`Switch to light mode`};function a(t){document.documentElement.dataset.themeToggle=t,document.documentElement.dataset.theme=t===`auto`?n():t,typeof localStorage<`u`&&localStorage.setItem(e,t);let r=i[t];document.querySelectorAll(`theme-toggle button`).forEach(e=>{e.title=r,e.setAttribute(`aria-label`,r)})}matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,()=>{r()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super();let e=this.querySelector(`button`);a(r()),e?.addEventListener(`click`,()=>{let e=r(),n=t[(t.indexOf(e)+1)%t.length];a(n)})}};customElements.get(`theme-toggle`)||customElements.define(`theme-toggle`,o);</script></div>  <button class="library-menu-btn astro-nen7h5rs" aria-controls="library-menu" aria-expanded="false" aria-label="Library navigation" type="button"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-menu icon-menu astro-nen7h5rs"> <path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x icon-close astro-nen7h5rs"> <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>  </svg> </button> <button class="mobile-menu-btn astro-nen7h5rs" aria-label="Menu" aria-expanded="false" type="button"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-menu icon-menu astro-nen7h5rs"> <path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x icon-close astro-nen7h5rs"> <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>  </svg> </button> </div> </div> <nav id="library-menu" class="library-menu astro-nen7h5rs" aria-label="Libraries" hidden> <a class="library-menu-link active-library-link astro-nen7h5rs" href="/docs/validation/latest/get-started/"> Pydantic Validation </a><a class="library-menu-link astro-nen7h5rs" href="/docs/ai/"> Pydantic AI </a><a class="library-menu-link astro-nen7h5rs" href="/docs/logfire/"> Pydantic Logfire </a><a class="library-menu-link astro-nen7h5rs" href="/docs/httpx2/get-started/"> HTTPX2 </a><a class="library-menu-link astro-nen7h5rs" href="/docs/monty/get-started/"> Monty </a> <div class="library-menu-theme astro-nen7h5rs"> <span class="astro-nen7h5rs">Theme</span> <theme-toggle class="astro-phv4pw7f"> <button aria-label="Toggle theme" type="button" class="astro-phv4pw7f"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-moon icon-dark astro-phv4pw7f"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun icon-light astro-phv4pw7f"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun-moon icon-auto astro-phv4pw7f"> <path d="M12 2v2"></path><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path><path d="M16 12a4 4 0 0 0-4-4"></path><path d="m19 5-1.256 1.256"></path><path d="M20 12h2"></path>  </svg> </button> </theme-toggle> </div> <a class="library-menu-github astro-nen7h5rs" href="https://github.com/pydantic/pydantic" target="_blank" rel="noopener"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="astro-nen7h5rs"> <path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path> </svg> <span class="astro-nen7h5rs">pydantic/pydantic</span> </a> </nav> </div><script type="module">function e(){return document.querySelector(`nav.sidebar starlight-menu-button`)}function t(){let t=document.querySelector(`.mobile-menu-btn`);if(!t)return;let n=e()?.getAttribute(`aria-expanded`)===`true`;t.setAttribute(`aria-expanded`,String(n))}function n(e,t=!1){let n=document.querySelector(`.library-menu-btn`),r=document.querySelector(`#library-menu`);n&&r&&(n.setAttribute(`aria-expanded`,String(e)),r.hidden=!e,t&&n.focus())}function r(e,t=!1){let n=document.querySelector(`.more-library-control`),r=n?.querySelector(`.more-library-btn`);n&&r&&(n.open=e,t&&r.focus())}document.addEventListener(`click`,i=>{let a=i.target;if(a.closest(`.mobile-menu-btn`)){let n=e(),r=n?.getAttribute(`aria-expanded`)!==`true`;n?.querySelector(`button`)?.click(),r&&document.getElementById(`starlight__sidebar`)?.scrollTo(0,0),t();return}let o=a.closest(`.library-menu-btn`);o?n(o.getAttribute(`aria-expanded`)!==`true`):(a.closest(`#library-menu`)||n(!1),a.closest(`.more-library-control`)||r(!1))}),document.addEventListener(`keydown`,e=>{if(e.key!==`Escape`)return;let t=document.querySelector(`.library-menu-btn`)?.getAttribute(`aria-expanded`)===`true`,i=document.querySelector(`.more-library-control`)?.open;t&&n(!1,!0),i&&r(!1,!0)}),matchMedia(`(min-width: 58rem)`).addEventListener(`change`,e=>{e.matches&&n(!1)}),matchMedia(`(min-width: 80rem)`).addEventListener(`change`,()=>{r(!1)}),matchMedia(`(max-width: 57.999rem)`).addEventListener(`change`,()=>{r(!1)}),document.addEventListener(`astro:page-load`,()=>{n(!1),r(!1);let i=e();i&&new MutationObserver(t).observe(i,{attributes:!0,attributeFilter:[`aria-expanded`]})});</script></header> <nav class="sidebar print:hidden astro-yp5ojevj" aria-label="Main"> <starlight-menu-button class="print:hidden astro-zzmebskl"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-zzmebskl"> <svg aria-hidden="true" class="open-menu astro-zzmebskl astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-zzmebskl astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button><script type="module">var e=class extends HTMLElement{btn=this.querySelector(`button`);constructor(){super(),this.btn.addEventListener(`click`,()=>this.toggleExpanded());let e=this.closest(`nav`);e&&e.addEventListener(`keyup`,e=>this.closeOnEscape(e)),matchMedia(`(min-width: 50em)`).addEventListener(`change`,()=>this.setExpanded(!1))}setExpanded(e){this.setAttribute(`aria-expanded`,String(e)),document.body.toggleAttribute(`data-mobile-menu-expanded`,e),document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}toggleExpanded(){this.setExpanded(this.getAttribute(`aria-expanded`)!==`true`)}closeOnEscape(e){e.code===`Escape`&&(this.setExpanded(!1),this.btn.focus())}};customElements.define(`starlight-menu-button`,e);</script> <div id="starlight__sidebar" class="sidebar-pane astro-yp5ojevj"> <div class="sidebar-content sl-flex astro-yp5ojevj"> <nav class="mobile-library-nav astro-wv7whodv" aria-label="Libraries"> <a class="mobile-library-link active astro-wv7whodv" href="/docs/validation/latest/get-started/"> Pydantic Validation </a><a class="mobile-library-link astro-wv7whodv" href="/docs/ai/"> Pydantic AI </a><a class="mobile-library-link astro-wv7whodv" href="/docs/logfire/"> Pydantic Logfire </a><a class="mobile-library-link astro-wv7whodv" href="/docs/httpx2/get-started/"> HTTPX2 </a><a class="mobile-library-link astro-wv7whodv" href="/docs/monty/get-started/"> Monty </a> </nav> <div class="mobile-theme-toggle astro-wv7whodv"> <span class="astro-wv7whodv">Theme</span> <theme-toggle class="astro-phv4pw7f"> <button aria-label="Toggle theme" type="button" class="astro-phv4pw7f"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-moon icon-dark astro-phv4pw7f"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun icon-light astro-phv4pw7f"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun-moon icon-auto astro-phv4pw7f"> <path d="M12 2v2"></path><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path><path d="M16 12a4 4 0 0 0-4-4"></path><path d="m19 5-1.256 1.256"></path><path d="M20 12h2"></path>  </svg> </button> </theme-toggle> </div> <a class="mobile-github-link astro-wv7whodv" href="https://github.com/pydantic/pydantic" target="_blank" rel="noopener"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" class="astro-wv7whodv"> <path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path> </svg> <span class="astro-wv7whodv">pydantic/pydantic</span> </a> <sl-sidebar-state-persist data-hash="1je4lhp" class="astro-n4mds7hq"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-dap3asdn"> <li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Get Started</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/contributing/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Contributing</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/help_with_pydantic/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Help with pydantic</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Index</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/install/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Install</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/migration/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Migration</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/version-policy/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Version Policy</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/get-started/why/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Why</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details open class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Concepts</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/alias/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Alias</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/config/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Config</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/conversion_table/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Conversion table</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/dataclasses/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Dataclasses</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/experimental/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Experimental</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/fields/" aria-current="page" class="astro-dap3asdn"> <span class="astro-dap3asdn">Fields</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/forward_annotations/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Forward annotations</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/json/" class="astro-dap3asdn"> <span class="astro-dap3asdn">JSON</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/json_schema/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Json schema</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/models/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Models</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/performance/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Performance</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/pydantic_settings/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic settings</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/serialization/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Serialization</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/strict_mode/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Strict mode</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/type_adapter/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Type adapter</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/types/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Types</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/unions/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Unions</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/validation_decorator/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Validation decorator</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/concepts/validators/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Validators</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Internals</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/internals/architecture/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Architecture</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/internals/resolving_annotations/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Resolving annotations</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Examples</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/examples/custom_validators/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Custom validators</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/examples/files/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Files</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/examples/orms/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Orms</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/examples/queues/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Queues</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/examples/requests/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Requests</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Error Messages</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/errors/errors/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Errors</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/errors/usage_errors/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Usage errors</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/errors/validation_errors/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Validation errors</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">API Documentation</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <details open class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Pydantic</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/base_model/" class="astro-dap3asdn"> <span class="astro-dap3asdn">BaseModel</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/root_model/" class="astro-dap3asdn"> <span class="astro-dap3asdn">RootModel</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/dataclasses/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic Dataclasses</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/type_adapter/" class="astro-dap3asdn"> <span class="astro-dap3asdn">TypeAdapter</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/validate_call/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Validate Call</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/fields/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Fields</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/aliases/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Aliases</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/config/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Configuration</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/json_schema/" class="astro-dap3asdn"> <span class="astro-dap3asdn">JSON Schema</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/errors/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Errors</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/functional_validators/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Functional Validators</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/functional_serializers/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Functional Serializers</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/standard_library_types/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Standard Library Types</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/types/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic Types</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/networks/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Network Types</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/version/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Version Information</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/annotated_handlers/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Annotated Handlers</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic/experimental/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Experimental</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details open class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Pydantic Core</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-core/pydantic_core/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic Core</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-core/pydantic_core_schema/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic Core.core Schema</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic_settings/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic Settings</span>  </a> </li><li class="astro-dap3asdn"> <details open class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Pydantic Extra Types</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_color/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Color</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_country/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Country</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_payment/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Payment</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_phone_numbers/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Phone Numbers</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_routing_numbers/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Routing Numbers</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_coordinate/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Coordinate</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_mac_address/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Mac Address</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_isbn/" class="astro-dap3asdn"> <span class="astro-dap3asdn">ISBN</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_pendulum_dt/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pendulum</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_currency_code/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Currency</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_language_code/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Language</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_script_code/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Script Code</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_semantic_version/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Semantic Version</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_timezone_name/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Timezone Name</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/api/pydantic-extra-types/pydantic_extra_types_ulid/" class="astro-dap3asdn"> <span class="astro-dap3asdn">ULID</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-dap3asdn"> <details class="astro-dap3asdn"> <summary class="astro-dap3asdn"> <span class="group-label astro-dap3asdn"> <span class="large astro-dap3asdn">Integrations</span>  </span> <svg aria-hidden="true" class="caret astro-dap3asdn astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="9"></sl-sidebar-restore> <ul class="astro-dap3asdn"> <li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/aws_lambda/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Aws lambda</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/datamodel_code_generator/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Datamodel code generator</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/devtools/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Devtools</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/hypothesis/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Hypothesis</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/linting/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Linting</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/logfire/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Logfire</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/mypy/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Mypy</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/pycharm/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Pycharm</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/rich/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Rich</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/integrations/visual_studio_code/" class="astro-dap3asdn"> <span class="astro-dap3asdn">Visual studio code</span>  </a> </li> </ul> </details> </li><li class="astro-dap3asdn"> <a href="https://pydantic.dev/articles" class="large astro-dap3asdn"> <span class="astro-dap3asdn">Blog</span>  </a> </li><li class="astro-dap3asdn"> <a href="/docs/validation/2.10/pydantic-people/pydantic_people/" class="large astro-dap3asdn"> <span class="astro-dap3asdn">Pydantic people</span>  </a> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <version-selector class="astro-e7jesv4t"> <div class="version-selector astro-e7jesv4t"> <select data-version-select data-lib="validation" data-remaining="concepts/fields" data-sections="{&quot;latest&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;api&quot;,&quot;internals&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;dev&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;api&quot;,&quot;internals&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.12&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;internals&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.11&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;internals&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.10&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;internals&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.9&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.8&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.7&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.6&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;,&quot;pydantic-people&quot;],&quot;2.5&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;2.4&quot;:[&quot;get-started&quot;,&quot;concepts&quot;,&quot;examples&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;2.3&quot;:[&quot;get-started&quot;,&quot;usage&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;2.2&quot;:[&quot;get-started&quot;,&quot;usage&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;2.1&quot;:[&quot;get-started&quot;,&quot;usage&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;2.0&quot;:[&quot;get-started&quot;,&quot;usage&quot;,&quot;errors&quot;,&quot;api&quot;,&quot;integrations&quot;,&quot;blog&quot;],&quot;1.10&quot;:[&quot;overview&quot;,&quot;usage&quot;,&quot;blog&quot;,&quot;extras&quot;]}" class="astro-e7jesv4t"> <option value="latest" class="astro-e7jesv4t">
+Version: Latest (stable) </option><option value="dev" class="astro-e7jesv4t">
+Version: Dev </option><option value="2.12" class="astro-e7jesv4t">
+Version: v2.12 </option><option value="2.11" class="astro-e7jesv4t">
+Version: v2.11 </option><option value="2.10" selected class="astro-e7jesv4t">
+Version: v2.10 </option><option value="2.9" class="astro-e7jesv4t">
+Version: v2.9 </option><option value="2.8" class="astro-e7jesv4t">
+Version: v2.8 </option><option value="2.7" class="astro-e7jesv4t">
+Version: v2.7 </option><option value="2.6" class="astro-e7jesv4t">
+Version: v2.6 </option><option value="2.5" class="astro-e7jesv4t">
+Version: v2.5 </option><option value="2.4" class="astro-e7jesv4t">
+Version: v2.4 </option><option value="2.3" class="astro-e7jesv4t">
+Version: v2.3 </option><option value="2.2" class="astro-e7jesv4t">
+Version: v2.2 </option><option value="2.1" class="astro-e7jesv4t">
+Version: v2.1 </option><option value="2.0" class="astro-e7jesv4t">
+Version: v2.0 </option><option value="1.10" class="astro-e7jesv4t">
+Version: v1.10 </option> </select> </div> </version-selector><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`[data-version-select]`);e&&e.addEventListener(`change`,()=>{let t=e.dataset.lib,n=e.dataset.remaining,r=JSON.parse(e.dataset.sections||`{}`),i=e.value,a=r[i]??[],o=n?.split(`/`)[0]??``,s=`/docs`.replace(/\/$/,``),c=a.includes(o)&&n?`${s}/${t}/${i}/${n}/`:`${s}/${t}/${i}/${a[0]??``}/`;window.location.href=c})}};customElements.define(`version-selector`,e);</script> <div class="md:sl-hidden astro-wv7whodv"> <div class="mobile-preferences sl-flex astro-iwckxqqz"> <div class="social-icons astro-iwckxqqz">  </div> <theme-toggle class="astro-phv4pw7f"> <button aria-label="Toggle theme" type="button" class="astro-phv4pw7f"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-moon icon-dark astro-phv4pw7f"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun icon-light astro-phv4pw7f"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>  </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-sun-moon icon-auto astro-phv4pw7f"> <path d="M12 2v2"></path><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path><path d="M16 12a4 4 0 0 0-4-4"></path><path d="m19 5-1.256 1.256"></path><path d="M20 12h2"></path>  </svg> </button> </theme-toggle> <script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-yp5ojevj">     <script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-resvjxvq"> <aside class="right-sidebar-container print:hidden astro-resvjxvq"> <div class="right-sidebar astro-resvjxvq">  <div class="lg:sl-hidden astro-gttgtr6o"> <mobile-starlight-toc data-min-h="2" data-max-h="4" class="astro-se7dl7il"> <nav aria-labelledby="starlight__on-this-page--mobile" class="astro-se7dl7il"> <details id="starlight__mobile-toc" class="astro-se7dl7il"> <summary id="starlight__on-this-page--mobile" class="sl-flex astro-se7dl7il"> <span class="toggle sl-flex astro-se7dl7il"> On this page <svg aria-hidden="true" class="caret astro-se7dl7il astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </span> <span class="display-current astro-se7dl7il"></span> </summary> <div class="dropdown astro-se7dl7il"> <ul class="isMobile astro-zxpvm3za" style="--depth: 0;"> <li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#_top" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Overview</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#the-annotated-pattern" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">The annotated pattern</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#default-values" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Default values</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#validate-default-values" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Validate default values</span> </a> <ul class="isMobile astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#mutable-default-values" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">Mutable default values</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#field-aliases" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Field aliases</span> </a> <ul class="isMobile astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#validation-alias" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">Validation Alias</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#numeric-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Numeric Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#string-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">String Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#decimal-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Decimal Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#dataclass-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Dataclass Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#field-representation" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Field Representation</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#discriminator" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Discriminator</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#strict-mode" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Strict Mode</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#immutability" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Immutability</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#exclude" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Exclude</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#deprecated-fields" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Deprecated fields</span> </a> <ul class="isMobile astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-as-a-string" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated as a string</span> </a>  </li><li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-via-the-warningsdeprecated-decorator" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated via the warnings.deprecated decorator</span> </a>  </li><li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-as-a-boolean" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated as a boolean</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#customizing-json-schema" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Customizing JSON Schema</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#the-computed_field-decorator" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">The computed_field decorator</span> </a>  </li> </ul> </div> </details> </nav> </mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.BcSo_yiZ.js"></script> </div> <div class="right-sidebar-panel sl-hidden lg:sl-block astro-gttgtr6o"> <div class="sl-container astro-gttgtr6o"> <starlight-toc data-min-h="2" data-max-h="4"> <nav aria-labelledby="starlight__on-this-page"> <h2 id="starlight__on-this-page">On this page</h2> <ul class="astro-zxpvm3za" style="--depth: 0;"> <li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#_top" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Overview</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#the-annotated-pattern" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">The annotated pattern</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#default-values" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Default values</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#validate-default-values" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Validate default values</span> </a> <ul class="astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#mutable-default-values" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">Mutable default values</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#field-aliases" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Field aliases</span> </a> <ul class="astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#validation-alias" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">Validation Alias</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#numeric-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Numeric Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#string-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">String Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#decimal-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Decimal Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#dataclass-constraints" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Dataclass Constraints</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#field-representation" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Field Representation</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#discriminator" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Discriminator</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#strict-mode" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Strict Mode</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#immutability" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Immutability</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#exclude" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Exclude</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#deprecated-fields" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Deprecated fields</span> </a> <ul class="astro-zxpvm3za" style="--depth: 1;"> <li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-as-a-string" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated as a string</span> </a>  </li><li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-via-the-warningsdeprecated-decorator" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated via the warnings.deprecated decorator</span> </a>  </li><li style="--depth: 1;" class="astro-zxpvm3za"> <a href="#deprecated-as-a-boolean" style="--depth: 1;" class="astro-zxpvm3za"> <span style="--depth: 1;" class="astro-zxpvm3za">deprecated as a boolean</span> </a>  </li> </ul> </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#customizing-json-schema" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">Customizing JSON Schema</span> </a>  </li><li style="--depth: 0;" class="astro-zxpvm3za"> <a href="#the-computed_field-decorator" style="--depth: 0;" class="astro-zxpvm3za"> <span style="--depth: 0;" class="astro-zxpvm3za">The computed_field decorator</span> </a>  </li> </ul> </nav> </starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.Csloo1VZ.js"></script> </div> </div>  </div> </aside> <div class="main-pane astro-resvjxvq">  <main class="astro-voto6pri" lang="en" dir="ltr">   <div class="version-banner astro-lnhkisss">
+You're viewing docs for <strong class="astro-lnhkisss">v2.10</strong>.
+<a href="/docs/validation/latest/concepts/fields/" class="astro-lnhkisss">See the latest version &rarr;</a> </div>  <div class="content-panel astro-4amu5yxf"> <div class="sl-container astro-4amu5yxf"> <h1 id="_top" class="astro-u72m6wot">Fields</h1> </div> </div> <div class="content-panel astro-4amu5yxf"> <div class="sl-container astro-4amu5yxf"> <div class="sl-markdown-content"> <details data-type="api"> <summary>API Documentation</summary> <p><a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">pydantic.fields.Field</code></a><br></p> </details>
+<p>In this section, we will go through the available mechanisms to customize Pydantic model fields:
+default values, JSON Schema metadata, constraints, etc.</p>
+<p>To do so, the <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">Field()</code></a> function is used a lot, and behaves the same way as
+the standard library <code dir="auto">field()</code> function for dataclasses:</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field
+
+
+class Model(BaseModel):
+    name: str = Field(frozen=True)
+</code></pre>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Even though <code dir="auto">name</code> is assigned a value, it is still required and has no default value. If you want
+to emphasize on the fact that a value must be provided, you can use the ellipsis:</p><pre dir="ltr"><code class="language-python">class Model(BaseModel):
+    name: str = Field(..., frozen=True)
+</code></pre><p>However, its usage is discouraged as it doesn’t play well with static type checkers.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-annotated-pattern">The annotated pattern</h2><a class="sl-anchor-link" href="#the-annotated-pattern" aria-label="Section titled The annotated pattern"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>To apply constraints or attach <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">Field()</code></a> functions to a model field, Pydantic
+supports the <code dir="auto">Annotated</code> typing construct to attach metadata to an annotation:</p>
+<pre dir="ltr"><code class="language-python">from typing_extensions import Annotated
+
+from pydantic import BaseModel, Field, WithJsonSchema
+
+
+class Model(BaseModel):
+    name: Annotated[str, Field(strict=True), WithJsonSchema({'extra': 'data'})]
+</code></pre>
+<p>As far as static type checkers are concerned, <code dir="auto">name</code> is still typed as <code dir="auto">str</code>, but Pydantic leverages
+the available metadata to add validation logic, type constraints, etc.</p>
+<p>Using this pattern has some advantages:</p>
+<ul>
+<li>Using the <code dir="auto">f: &#x3C;type> = Field(...)</code> form can be confusing and might trick users into thinking <code dir="auto">f</code>
+has a default value, while in reality it is still required.</li>
+<li>You can provide an arbitrary amount of metadata elements for a field. As shown in the example above,
+the <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">Field()</code></a> function only supports a limited set of constraints/metadata,
+and you may have to use different Pydantic utilities such as <a href="/docs/validation/2.10/api/pydantic/json_schema/#pydantic.json_schema.WithJsonSchema"><code dir="auto">WithJsonSchema</code></a>
+in some cases.</li>
+<li>Types can be made reusable (see the documentation on <a href="/docs/validation/2.10/concepts/types/#using-the-annotated-pattern">custom types</a>
+using this pattern).</li>
+</ul>
+<p>However, note that certain arguments to the <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">Field()</code></a> function (namely, <code dir="auto">default</code>,
+<code dir="auto">default_factory</code>, and <code dir="auto">alias</code>) are taken into account by static type checkers to synthesize a correct
+<code dir="auto">__init__</code> method. The annotated pattern is <em>not</em> understood by them, so you should use the normal
+assignment form instead.</p>
+<aside aria-label="Tip" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"></path><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"></path></svg>Tip</p><div class="starlight-aside__content"><p>The annotated pattern can also be used to add metadata to specific parts of the type. For instance,
+<a href="#field-constraints">validation constraints</a> can be added this way:</p><pre dir="ltr"><code class="language-python">from typing import List
+
+from typing_extensions import Annotated
+
+from pydantic import BaseModel, Field
+
+
+class Model(BaseModel):
+    int_list: List[Annotated[int, Field(gt=0)]]
+    # Valid: [1, 3]
+    # Invalid: [-1, 2]
+</code></pre></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="default-values">Default values</h2><a class="sl-anchor-link" href="#default-values" aria-label="Section titled Default values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The <code dir="auto">default</code> parameter is used to define a default value for a field.</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(default='John Doe')
+
+
+user = User()
+print(user)
+#> name='John Doe'
+</code></pre>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>If you use the <code dir="auto">Optional</code> annotation, it doesn’t mean that the field has a default value of <code dir="auto">None</code>!</p></div></aside>
+<p>You can also use <code dir="auto">default_factory</code> (but not both at the same time) to define a callable that will be called to generate a default value.</p>
+<pre dir="ltr"><code class="language-python">from uuid import uuid4
+
+from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    id: str = Field(default_factory=lambda: uuid4().hex)
+</code></pre>
+<p>The default factory can also take a single required argument, in which the case the already validated data will be passed as a dictionary.</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, EmailStr, Field
+
+
+class User(BaseModel):
+    email: EmailStr
+    username: str = Field(default_factory=lambda data: data['email'])
+
+
+user = User(email='user@example.com')
+print(user.username)
+#> user@example.com
+</code></pre>
+<p>The <code dir="auto">data</code> argument will <em>only</em> contain the already validated data, based on the <a href="/docs/validation/2.10/concepts/models/#field-ordering">order of model fields</a>
+(the above example would fail if <code dir="auto">username</code> were to be defined before <code dir="auto">email</code>).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="validate-default-values">Validate default values</h2><a class="sl-anchor-link" href="#validate-default-values" aria-label="Section titled Validate default values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>By default, Pydantic will <em>not</em> validate default values. The <code dir="auto">validate_default</code> field parameter
+(or the <a href="/docs/validation/2.10/api/pydantic/config/#pydantic.config.ConfigDict.validate_default"><code dir="auto">validate_default</code></a> configuration value) can be used
+to enable this behavior:</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field, ValidationError
+
+
+class User(BaseModel):
+    age: int = Field(default='twelve', validate_default=True)
+
+
+try:
+    user = User()
+except ValidationError as e:
+    print(e)
+    """
+    1 validation error for User
+    age
+      Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='twelve', input_type=str]
+    """
+</code></pre>
+<div class="sl-heading-wrapper level-h3"><h3 id="mutable-default-values">Mutable default values</h3><a class="sl-anchor-link" href="#mutable-default-values" aria-label="Section titled Mutable default values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>A common source of bugs in Python is to use a mutable object as a default value for a function or method argument,
+as the same instance ends up being reused in each call.</p>
+<p>The <code dir="auto">dataclasses</code> module actually raises an error in this case, indicating that you should use
+a <a href="https://docs.python.org/3/library/dataclasses.html#default-factory-functions">default factory</a> instead.</p>
+<p>While the same thing can be done in Pydantic, it is not required. In the event that the default value is not hashable,
+Pydantic will create a deep copy of the default value when creating each instance of the model:</p>
+<pre dir="ltr"><code class="language-python">from typing import Dict, List
+
+from pydantic import BaseModel
+
+
+class Model(BaseModel):
+    item_counts: List[Dict[str, int]] = [{}]
+
+
+m1 = Model()
+m1.item_counts[0]['a'] = 1
+print(m1.item_counts)
+#> [{'a': 1}]
+
+m2 = Model()
+print(m2.item_counts)
+#> [{}]
+</code></pre>
+<div class="sl-heading-wrapper level-h2"><h2 id="field-aliases">Field aliases</h2><a class="sl-anchor-link" href="#field-aliases" aria-label="Section titled Field aliases"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<aside aria-label="Tip" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"></path><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"></path></svg>Tip</p><div class="starlight-aside__content"><p>Read more about aliases in the <a href="/docs/validation/2.10/concepts/alias/">dedicated section</a>.</p></div></aside>
+<p>For validation and serialization, you can define an alias for a field.</p>
+<p>There are three ways to define an alias:</p>
+<ul>
+<li><code dir="auto">Field(alias='foo')</code></li>
+<li><code dir="auto">Field(validation_alias='foo')</code></li>
+<li><code dir="auto">Field(serialization_alias='foo')</code></li>
+</ul>
+<p>The <code dir="auto">alias</code> parameter is used for both validation <em>and</em> serialization. If you want to use
+<em>different</em> aliases for validation and serialization respectively, you can use the<code dir="auto">validation_alias</code>
+and <code dir="auto">serialization_alias</code> parameters, which will apply only in their respective use cases.</p>
+<p>Here is an example of using the <code dir="auto">alias</code> parameter:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b251" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(alias=&#39;username&#39;)
+
+
+user = User(username=&#39;johndoe&#39;)  # (1)
+print(user)
+#&gt; name=&#39;johndoe&#39;
+print(user.model_dump(by_alias=True))  # (2)
+#&gt; {&#39;username&#39;: &#39;johndoe&#39;}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b251-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The alias <code>&#39;username&#39;</code> is used for instance creation and validation.</p>
+</div> </div><div class="annotation-popover astro-fypcbrun" id="ann-b251-2" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>We are using <code>model_dump</code> to convert the model into a serializable format.</p>
+<p>You can see more details about <a href="/docs/validation/2.10/api/pydantic/base_model/#pydantic.BaseModel.model_dump"><code>model_dump</code></a> in the API reference.</p>
+<p>Note that the <code>by_alias</code> keyword argument defaults to <code>False</code>, and must be specified explicitly to dump
+models using the field (serialization) aliases.</p>
+<p>When <code>by_alias=True</code>, the alias <code>&#39;username&#39;</code> is also used during serialization.</p>
+</div> </div> </div><script type="module">function e(){document.querySelectorAll(`.annotation-popover`).forEach(e=>{e._annBound||(e._annBound=!0,e.addEventListener(`toggle`,t=>{let n=t,r=e.id,i=document.querySelector(`[popovertarget="${r}"]`);if(i){if(n.newState===`open`){i.setAttribute(`aria-expanded`,`true`);let t=i.getBoundingClientRect(),n=e;n.style.position=`fixed`,n.style.top=`${t.bottom+8}px`,n.style.left=`${Math.max(16,t.left-180)}px`,n.style.margin=`0`,requestAnimationFrame(()=>{let e=n.getBoundingClientRect();e.bottom>window.innerHeight-16&&(n.style.top=`${t.top-e.height-8}px`),e.right>window.innerWidth-16&&(n.style.left=`${window.innerWidth-e.width-16}px`)})}else i.setAttribute(`aria-expanded`,`false`)}}))})}e(),document.addEventListener(`astro:page-load`,e);</script>
+<p>If you want to use an alias <em>only</em> for validation, you can use the <code dir="auto">validation_alias</code> parameter:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b252" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(validation_alias=&#39;username&#39;)
+
+
+user = User(username=&#39;johndoe&#39;)  # (1)
+print(user)
+#&gt; name=&#39;johndoe&#39;
+print(user.model_dump(by_alias=True))  # (2)
+#&gt; {&#39;name&#39;: &#39;johndoe&#39;}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b252-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The validation alias <code>&#39;username&#39;</code> is used during validation.</p>
+</div> </div><div class="annotation-popover astro-fypcbrun" id="ann-b252-2" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The field name <code>&#39;name&#39;</code> is used during serialization.</p>
+</div> </div> </div>
+<p>If you only want to define an alias for <em>serialization</em>, you can use the <code dir="auto">serialization_alias</code> parameter:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b253" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(serialization_alias=&#39;username&#39;)
+
+
+user = User(name=&#39;johndoe&#39;)  # (1)
+print(user)
+#&gt; name=&#39;johndoe&#39;
+print(user.model_dump(by_alias=True))  # (2)
+#&gt; {&#39;username&#39;: &#39;johndoe&#39;}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b253-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The field name <code>&#39;name&#39;</code> is used for validation.</p>
+</div> </div><div class="annotation-popover astro-fypcbrun" id="ann-b253-2" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The serialization alias <code>&#39;username&#39;</code> is used for serialization.</p>
+</div> </div> </div>
+<aside aria-label="Alias precedence and priority" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Alias precedence and priority</p><div class="starlight-aside__content"><p>In case you use <code dir="auto">alias</code> together with <code dir="auto">validation_alias</code> or <code dir="auto">serialization_alias</code> at the same time,
+the <code dir="auto">validation_alias</code> will have priority over <code dir="auto">alias</code> for validation, and <code dir="auto">serialization_alias</code> will have priority
+over <code dir="auto">alias</code> for serialization.</p><p>If you use an <code dir="auto">alias_generator</code> in the <a href="/docs/validation/2.10/api/pydantic/config/#pydantic.config.ConfigDict.alias_generator">Model Config</a>, you can control
+the order of precedence for specified field vs generated aliases via the <code dir="auto">alias_priority</code> setting. You can read more about alias precedence <a href="/docs/validation/2.10/concepts/alias/#alias-precedence">here</a>.</p></div></aside>
+<details data-type="tip"> <summary>VSCode and Pyright users</summary> <p>In VSCode, if you use the <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance">Pylance</a>
+extension, you won’t see a warning when instantiating a model using a field’s alias:</p><div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b254" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(alias=&#39;username&#39;)
+
+
+user = User(username=&#39;johndoe&#39;)  # (1)</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b254-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>VSCode will NOT show a warning here.</p>
+</div> </div> </div><p>When the <code dir="auto">'alias'</code> keyword argument is specified, even if you set <code dir="auto">populate_by_name</code> to <code dir="auto">True</code> in the
+<a href="/docs/validation/2.10/api/pydantic/config/#pydantic.config.ConfigDict.populate_by_name">Model Config</a>, VSCode will show a warning when instantiating
+a model using the field name (though it will work at runtime) — in this case, <code dir="auto">'name'</code>:</p><div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b255" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, ConfigDict, Field
+
+
+class User(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = Field(alias=&#39;username&#39;)
+
+
+user = User(name=&#39;johndoe&#39;)  # (1)</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b255-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>VSCode will show a warning here.</p>
+</div> </div> </div><p>To “trick” VSCode into preferring the field name, you can use the <code dir="auto">str</code> function to wrap the alias value.
+With this approach, though, a warning is shown when instantiating a model using the alias for the field:</p><div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b256" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, ConfigDict, Field
+
+
+class User(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = Field(alias=str(&#39;username&#39;))  # noqa: UP018
+
+
+user = User(name=&#39;johndoe&#39;)  # (1)
+user = User(username=&#39;johndoe&#39;)  # (2)</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b256-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>Now VSCode will NOT show a warning</p>
+</div> </div><div class="annotation-popover astro-fypcbrun" id="ann-b256-2" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>VSCode will show a warning here, though</p>
+</div> </div> </div><p>This is discussed in more detail in <a href="https://github.com/pydantic/pydantic/issues/5893">this issue</a>.</p><div class="sl-heading-wrapper level-h3"><h3 id="validation-alias">Validation Alias</h3><a class="sl-anchor-link" href="#validation-alias" aria-label="Section titled Validation Alias"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div><p>Even though Pydantic treats <code dir="auto">alias</code> and <code dir="auto">validation_alias</code> the same when creating model instances, VSCode will not
+use the <code dir="auto">validation_alias</code> in the class initializer signature. If you want VSCode to use the <code dir="auto">validation_alias</code>
+in the class initializer, you can instead specify both an <code dir="auto">alias</code> and <code dir="auto">serialization_alias</code>, as the
+<code dir="auto">serialization_alias</code> will override the <code dir="auto">alias</code> during serialization:</p><pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field
+
+
+class MyModel(BaseModel):
+    my_field: int = Field(validation_alias='myValidationAlias')
+</code></pre><p>with:</p><pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field
+
+
+class MyModel(BaseModel):
+    my_field: int = Field(
+        ...,
+        alias='myValidationAlias',
+        serialization_alias='my_serialization_alias',
+    )
+
+
+m = MyModel(myValidationAlias=1)
+print(m.model_dump(by_alias=True))
+#> {'my_serialization_alias': 1}
+</code></pre> </details>
+<span id="field-constraints"></span>
+<div class="sl-heading-wrapper level-h2"><h2 id="numeric-constraints">Numeric Constraints</h2><a class="sl-anchor-link" href="#numeric-constraints" aria-label="Section titled Numeric Constraints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>There are some keyword arguments that can be used to constrain numeric values:</p>
+<ul>
+<li><code dir="auto">gt</code> - greater than</li>
+<li><code dir="auto">lt</code> - less than</li>
+<li><code dir="auto">ge</code> - greater than or equal to</li>
+<li><code dir="auto">le</code> - less than or equal to</li>
+<li><code dir="auto">multiple_of</code> - a multiple of the given number</li>
+<li><code dir="auto">allow_inf_nan</code> - allow <code dir="auto">'inf'</code>, <code dir="auto">'-inf'</code>, <code dir="auto">'nan'</code> values</li>
+</ul>
+<p>Here’s an example:</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, Field
+
+
+class Foo(BaseModel):
+    positive: int = Field(gt=0)
+    non_negative: int = Field(ge=0)
+    negative: int = Field(lt=0)
+    non_positive: int = Field(le=0)
+    even: int = Field(multiple_of=2)
+    love_for_pydantic: float = Field(allow_inf_nan=True)
+
+
+foo = Foo(
+    positive=1,
+    non_negative=0,
+    negative=-1,
+    non_positive=0,
+    even=2,
+    love_for_pydantic=float('inf'),
+)
+print(foo)
+"""
+positive=1 non_negative=0 negative=-1 non_positive=0 even=2 love_for_pydantic=inf
+"""
+</code></pre>
+<details data-type="info"> <summary>JSON Schema</summary> <p>In the generated JSON schema:</p><ul>
+<li><code dir="auto">gt</code> and <code dir="auto">lt</code> constraints will be translated to <code dir="auto">exclusiveMinimum</code> and <code dir="auto">exclusiveMaximum</code>.</li>
+<li><code dir="auto">ge</code> and <code dir="auto">le</code> constraints will be translated to <code dir="auto">minimum</code> and <code dir="auto">maximum</code>.</li>
+<li><code dir="auto">multiple_of</code> constraint will be translated to <code dir="auto">multipleOf</code>.</li>
+</ul><p>The above snippet will generate the following JSON Schema:</p><pre dir="ltr"><code class="language-json">{
+  "title": "Foo",
+  "type": "object",
+  "properties": {
+    "positive": {
+      "title": "Positive",
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "non_negative": {
+      "title": "Non Negative",
+      "type": "integer",
+      "minimum": 0
+    },
+    "negative": {
+      "title": "Negative",
+      "type": "integer",
+      "exclusiveMaximum": 0
+    },
+    "non_positive": {
+      "title": "Non Positive",
+      "type": "integer",
+      "maximum": 0
+    },
+    "even": {
+      "title": "Even",
+      "type": "integer",
+      "multipleOf": 2
+    },
+    "love_for_pydantic": {
+      "title": "Love For Pydantic",
+      "type": "number"
+    }
+  },
+  "required": [
+    "positive",
+    "non_negative",
+    "negative",
+    "non_positive",
+    "even",
+    "love_for_pydantic"
+  ]
+}
+</code></pre><p>See the <a href="https://json-schema.org/understanding-json-schema/reference/numeric.html#numeric-types">JSON Schema Draft 2020-12</a> for more details.</p> </details>
+<aside aria-label="Constraints on compound types" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Constraints on compound types</p><div class="starlight-aside__content"><p>In case you use field constraints with compound types, an error can happen in some cases. To avoid potential issues,
+you can use <code dir="auto">Annotated</code>:</p><pre dir="ltr"><code class="language-python">from typing import Optional
+
+from typing_extensions import Annotated
+
+from pydantic import BaseModel, Field
+
+
+class Foo(BaseModel):
+    positive: Optional[Annotated[int, Field(gt=0)]]
+    # Can error in some cases, not recommended:
+    non_negative: Optional[int] = Field(ge=0)
+</code></pre></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="string-constraints">String Constraints</h2><a class="sl-anchor-link" href="#string-constraints" aria-label="Section titled String Constraints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<details data-type="api"> <summary>API Documentation</summary> <p><a href="/docs/validation/2.10/api/pydantic/types/#pydantic.types.StringConstraints"><code dir="auto">pydantic.types.StringConstraints</code></a><br></p> </details>
+<p>There are fields that can be used to constrain strings:</p>
+<ul>
+<li><code dir="auto">min_length</code>: Minimum length of the string.</li>
+<li><code dir="auto">max_length</code>: Maximum length of the string.</li>
+<li><code dir="auto">pattern</code>: A regular expression that the string must match.</li>
+</ul>
+<p>Here’s an example:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b257" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class Foo(BaseModel):
+    short: str = Field(min_length=3)
+    long: str = Field(max_length=10)
+    regex: str = Field(pattern=r&#39;^\d*})  # (1)
+
+
+foo = Foo(short=&#39;foo&#39;, long=&#39;foobarbaz&#39;, regex=&#39;123&#39;)
+print(foo)
+#&gt; short=&#39;foo&#39; long=&#39;foobarbaz&#39; regex=&#39;123&#39;</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b257-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>Only digits are allowed.</p>
+</div> </div> </div>
+<details data-type="info"> <summary>JSON Schema</summary> <p>In the generated JSON schema:</p><ul>
+<li><code dir="auto">min_length</code> constraint will be translated to <code dir="auto">minLength</code>.</li>
+<li><code dir="auto">max_length</code> constraint will be translated to <code dir="auto">maxLength</code>.</li>
+<li><code dir="auto">pattern</code> constraint will be translated to <code dir="auto">pattern</code>.</li>
+</ul><p>The above snippet will generate the following JSON Schema:</p><pre dir="ltr"><code class="language-json">{
+  "title": "Foo",
+  "type": "object",
+  "properties": {
+    "short": {
+      "title": "Short",
+      "type": "string",
+      "minLength": 3
+    },
+    "long": {
+      "title": "Long",
+      "type": "string",
+      "maxLength": 10
+    },
+    "regex": {
+      "title": "Regex",
+      "type": "string",
+      "pattern": "^\\d*$"
+    }
+  },
+  "required": [
+    "short",
+    "long",
+    "regex"
+  ]
+}
+</code></pre> </details>
+<div class="sl-heading-wrapper level-h2"><h2 id="decimal-constraints">Decimal Constraints</h2><a class="sl-anchor-link" href="#decimal-constraints" aria-label="Section titled Decimal Constraints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>There are fields that can be used to constrain decimals:</p>
+<ul>
+<li><code dir="auto">max_digits</code>: Maximum number of digits within the <code dir="auto">Decimal</code>. It does not include a zero before the decimal point or
+trailing decimal zeroes.</li>
+<li><code dir="auto">decimal_places</code>: Maximum number of decimal places allowed. It does not include trailing decimal zeroes.</li>
+</ul>
+<p>Here’s an example:</p>
+<pre dir="ltr"><code class="language-python">from decimal import Decimal
+
+from pydantic import BaseModel, Field
+
+
+class Foo(BaseModel):
+    precise: Decimal = Field(max_digits=5, decimal_places=2)
+
+
+foo = Foo(precise=Decimal('123.45'))
+print(foo)
+#> precise=Decimal('123.45')
+</code></pre>
+<div class="sl-heading-wrapper level-h2"><h2 id="dataclass-constraints">Dataclass Constraints</h2><a class="sl-anchor-link" href="#dataclass-constraints" aria-label="Section titled Dataclass Constraints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>There are fields that can be used to constrain dataclasses:</p>
+<ul>
+<li><code dir="auto">init</code>: Whether the field should be included in the <code dir="auto">__init__</code> of the dataclass.</li>
+<li><code dir="auto">init_var</code>: Whether the field should be seen as an <a href="https://docs.python.org/3/library/dataclasses.html#init-only-variables">init-only field</a> in the dataclass.</li>
+<li><code dir="auto">kw_only</code>: Whether the field should be a keyword-only argument in the constructor of the dataclass.</li>
+</ul>
+<p>Here’s an example:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b258" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+from pydantic.dataclasses import dataclass
+
+
+@dataclass
+class Foo:
+    bar: str
+    baz: str = Field(init_var=True)
+    qux: str = Field(kw_only=True)
+
+
+class Model(BaseModel):
+    foo: Foo
+
+
+model = Model(foo=Foo(&#39;bar&#39;, baz=&#39;baz&#39;, qux=&#39;qux&#39;))
+print(model.model_dump())  # (1)
+#&gt; {&#39;foo&#39;: {&#39;bar&#39;: &#39;bar&#39;, &#39;qux&#39;: &#39;qux&#39;}}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b258-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The <code>baz</code> field is not included in the <code>model_dump()</code> output, since it is an init-only field.</p>
+</div> </div> </div>
+<div class="sl-heading-wrapper level-h2"><h2 id="field-representation">Field Representation</h2><a class="sl-anchor-link" href="#field-representation" aria-label="Section titled Field Representation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The parameter <code dir="auto">repr</code> can be used to control whether the field should be included in the string
+representation of the model.</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b259" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(repr=True)  # (1)
+    age: int = Field(repr=False)
+
+
+user = User(name=&#39;John&#39;, age=42)
+print(user)
+#&gt; name=&#39;John&#39;</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b259-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>This is the default value.</p>
+</div> </div> </div>
+<div class="sl-heading-wrapper level-h2"><h2 id="discriminator">Discriminator</h2><a class="sl-anchor-link" href="#discriminator" aria-label="Section titled Discriminator"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The parameter <code dir="auto">discriminator</code> can be used to control the field that will be used to discriminate between different
+models in a union. It takes either the name of a field or a <code dir="auto">Discriminator</code> instance. The <code dir="auto">Discriminator</code>
+approach can be useful when the discriminator fields aren’t the same for all the models in the <code dir="auto">Union</code>.</p>
+<p>The following example shows how to use <code dir="auto">discriminator</code> with a field name:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b260" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from typing import Literal, Union
+
+from pydantic import BaseModel, Field
+
+
+class Cat(BaseModel):
+    pet_type: Literal[&#39;cat&#39;]
+    age: int
+
+
+class Dog(BaseModel):
+    pet_type: Literal[&#39;dog&#39;]
+    age: int
+
+
+class Model(BaseModel):
+    pet: Union[Cat, Dog] = Field(discriminator=&#39;pet_type&#39;)
+
+
+print(Model.model_validate({&#39;pet&#39;: {&#39;pet_type&#39;: &#39;cat&#39;, &#39;age&#39;: 12}}))  # (1)
+#&gt; pet=Cat(pet_type=&#39;cat&#39;, age=12)</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b260-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>See more about [Validating data] in the [Models] page.</p>
+</div> </div> </div>
+<p>The following example shows how to use the <code dir="auto">discriminator</code> keyword argument with a <code dir="auto">Discriminator</code> instance:</p>
+<pre dir="ltr"><code class="language-python">from typing import Literal, Union
+
+from typing_extensions import Annotated
+
+from pydantic import BaseModel, Discriminator, Field, Tag
+
+
+class Cat(BaseModel):
+    pet_type: Literal['cat']
+    age: int
+
+
+class Dog(BaseModel):
+    pet_kind: Literal['dog']
+    age: int
+
+
+def pet_discriminator(v):
+    if isinstance(v, dict):
+        return v.get('pet_type', v.get('pet_kind'))
+    return getattr(v, 'pet_type', getattr(v, 'pet_kind', None))
+
+
+class Model(BaseModel):
+    pet: Union[Annotated[Cat, Tag('cat')], Annotated[Dog, Tag('dog')]] = Field(
+        discriminator=Discriminator(pet_discriminator)
+    )
+
+
+print(repr(Model.model_validate({'pet': {'pet_type': 'cat', 'age': 12}})))
+#> Model(pet=Cat(pet_type='cat', age=12))
+
+print(repr(Model.model_validate({'pet': {'pet_kind': 'dog', 'age': 12}})))
+#> Model(pet=Dog(pet_kind='dog', age=12))
+</code></pre>
+<p>You can also take advantage of <code dir="auto">Annotated</code> to define your discriminated unions.
+See the <a href="/docs/validation/2.10/concepts/unions/#discriminated-unions">Discriminated Unions</a> docs for more details.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="strict-mode">Strict Mode</h2><a class="sl-anchor-link" href="#strict-mode" aria-label="Section titled Strict Mode"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The <code dir="auto">strict</code> parameter on a <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.Field"><code dir="auto">Field</code></a> specifies whether the field should be validated in “strict mode”.
+In strict mode, Pydantic throws an error during validation instead of coercing data on the field where <code dir="auto">strict=True</code>.</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b261" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(strict=True)  # (1)
+    age: int = Field(strict=False)
+
+
+user = User(name=&#39;John&#39;, age=&#39;42&#39;)  # (2)
+print(user)
+#&gt; name=&#39;John&#39; age=42</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b261-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>This is the default value.</p>
+</div> </div><div class="annotation-popover astro-fypcbrun" id="ann-b261-2" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The <code>age</code> field is not validated in the strict mode. Therefore, it can be assigned a string.</p>
+</div> </div> </div>
+<p>See <a href="/docs/validation/2.10/concepts/strict_mode/">Strict Mode</a> for more details.</p>
+<p>See <a href="/docs/validation/2.10/concepts/conversion_table/">Conversion Table</a> for more details on how Pydantic converts data in both strict and lax modes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="immutability">Immutability</h2><a class="sl-anchor-link" href="#immutability" aria-label="Section titled Immutability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The parameter <code dir="auto">frozen</code> is used to emulate the frozen dataclass behaviour. It is used to prevent the field from being
+assigned a new value after the model is created (immutability).</p>
+<p>See the <a href="https://docs.python.org/3/library/dataclasses.html#frozen-instances">frozen dataclass documentation</a> for more details.</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b262" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field, ValidationError
+
+
+class User(BaseModel):
+    name: str = Field(frozen=True)
+    age: int
+
+
+user = User(name=&#39;John&#39;, age=42)
+
+try:
+    user.name = &#39;Jane&#39;  # (1)
+except ValidationError as e:
+    print(e)
+    &quot;&quot;&quot;
+    1 validation error for User
+    name
+      Field is frozen [type=frozen_field, input_value=&#39;Jane&#39;, input_type=str]
+    &quot;&quot;&quot;</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b262-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>Since <code>name</code> field is frozen, the assignment is not allowed.</p>
+</div> </div> </div>
+<div class="sl-heading-wrapper level-h2"><h2 id="exclude">Exclude</h2><a class="sl-anchor-link" href="#exclude" aria-label="Section titled Exclude"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The <code dir="auto">exclude</code> parameter can be used to control which fields should be excluded from the
+model when exporting the model.</p>
+<p>See the following example:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b263" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str
+    age: int = Field(exclude=True)
+
+
+user = User(name=&#39;John&#39;, age=42)
+print(user.model_dump())  # (1)
+#&gt; {&#39;name&#39;: &#39;John&#39;}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b263-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>The <code>age</code> field is not included in the <code>model_dump()</code> output, since it is excluded.</p>
+</div> </div> </div>
+<p>See the <a href="/docs/validation/2.10/concepts/serialization/#model-and-field-level-include-and-exclude">Serialization</a> section for more details.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="deprecated-fields">Deprecated fields</h2><a class="sl-anchor-link" href="#deprecated-fields" aria-label="Section titled Deprecated fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>The <code dir="auto">deprecated</code> parameter can be used to mark a field as being deprecated. Doing so will result in:</p>
+<ul>
+<li>a runtime deprecation warning emitted when accessing the field.</li>
+<li><code dir="auto">"deprecated": true</code> being set in the generated JSON schema.</li>
+</ul>
+<p>You can set the <code dir="auto">deprecated</code> parameter as one of:</p>
+<ul>
+<li>A string, which will be used as the deprecation message.</li>
+<li>An instance of the <code dir="auto">warnings.deprecated</code> decorator (or the <code dir="auto">typing_extensions</code> backport).</li>
+<li>A boolean, which will be used to mark the field as deprecated with a default <code dir="auto">'deprecated'</code> deprecation message.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="deprecated-as-a-string"><code dir="auto">deprecated</code> as a string</h3><a class="sl-anchor-link" href="#deprecated-as-a-string" aria-label="Section titled deprecated as a string"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<pre dir="ltr"><code class="language-python">from typing_extensions import Annotated
+
+from pydantic import BaseModel, Field
+
+
+class Model(BaseModel):
+    deprecated_field: Annotated[int, Field(deprecated='This is deprecated')]
+
+
+print(Model.model_json_schema()['properties']['deprecated_field'])
+#> {'deprecated': True, 'title': 'Deprecated Field', 'type': 'integer'}
+</code></pre>
+<div class="sl-heading-wrapper level-h3"><h3 id="deprecated-via-the-warningsdeprecated-decorator"><code dir="auto">deprecated</code> via the <code dir="auto">warnings.deprecated</code> decorator</h3><a class="sl-anchor-link" href="#deprecated-via-the-warningsdeprecated-decorator" aria-label="Section titled deprecated via the warnings.deprecated decorator"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>You can only use the <code dir="auto">deprecated</code> decorator in this way if you have
+<code dir="auto">typing_extensions</code> >= 4.9.0 installed.</p></div></aside>
+<pre dir="ltr"><code class="language-python">import importlib.metadata
+
+from packaging.version import Version
+from typing_extensions import Annotated, deprecated
+
+from pydantic import BaseModel, Field
+
+if Version(importlib.metadata.version('typing_extensions')) >= Version('4.9'):
+
+    class Model(BaseModel):
+        deprecated_field: Annotated[int, deprecated('This is deprecated')]
+
+        # Or explicitly using `Field`:
+        alt_form: Annotated[
+            int, Field(deprecated=deprecated('This is deprecated'))
+        ]
+</code></pre>
+<div class="sl-heading-wrapper level-h3"><h3 id="deprecated-as-a-boolean"><code dir="auto">deprecated</code> as a boolean</h3><a class="sl-anchor-link" href="#deprecated-as-a-boolean" aria-label="Section titled deprecated as a boolean"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<pre dir="ltr"><code class="language-python">from typing_extensions import Annotated
+
+from pydantic import BaseModel, Field
+
+
+class Model(BaseModel):
+    deprecated_field: Annotated[int, Field(deprecated=True)]
+
+
+print(Model.model_json_schema()['properties']['deprecated_field'])
+#> {'deprecated': True, 'title': 'Deprecated Field', 'type': 'integer'}
+</code></pre>
+<aside aria-label="Support for category and stacklevel" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Support for <code dir="auto">category</code> and <code dir="auto">stacklevel</code></p><div class="starlight-aside__content"><p>The current implementation of this feature does not take into account the <code dir="auto">category</code> and <code dir="auto">stacklevel</code>
+arguments to the <code dir="auto">deprecated</code> decorator. This might land in a future version of Pydantic.</p></div></aside>
+<aside aria-label="Accessing a deprecated field in validators" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Accessing a deprecated field in validators</p><div class="starlight-aside__content"><p>When accessing a deprecated field inside a validator, the deprecation warning will be emitted. You can use
+<code dir="auto">catch_warnings</code> to explicitly ignore it:</p><pre dir="ltr"><code class="language-python">import warnings
+
+from typing_extensions import Self
+
+from pydantic import BaseModel, Field, model_validator
+
+
+class Model(BaseModel):
+    deprecated_field: int = Field(deprecated='This is deprecated')
+
+    @model_validator(mode='after')
+    def validate_model(self) -> Self:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', DeprecationWarning)
+            self.deprecated_field = self.deprecated_field * 2
+</code></pre></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="customizing-json-schema">Customizing JSON Schema</h2><a class="sl-anchor-link" href="#customizing-json-schema" aria-label="Section titled Customizing JSON Schema"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<p>Some field parameters are used exclusively to customize the generated JSON schema. The parameters in question are:</p>
+<ul>
+<li><code dir="auto">title</code></li>
+<li><code dir="auto">description</code></li>
+<li><code dir="auto">examples</code></li>
+<li><code dir="auto">json_schema_extra</code></li>
+</ul>
+<p>Read more about JSON schema customization / modification with fields in the <a href="/docs/validation/2.10/concepts/json_schema/#field-level-customization">Customizing JSON Schema</a> section of the JSON schema docs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-computed_field-decorator">The <code dir="auto">computed_field</code> decorator</h2><a class="sl-anchor-link" href="#the-computed_field-decorator" aria-label="Section titled The computed_field decorator"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span></a></div>
+<details data-type="api"> <summary>API Documentation</summary> <p><a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.computed_field"><code dir="auto">computed_field</code></a><br></p> </details>
+<p>The <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.computed_field"><code dir="auto">computed_field</code></a> decorator can be used to include <code dir="auto">property</code> or
+<code dir="auto">cached_property</code> attributes when serializing a model or dataclass.
+The property will also be taken into account in the JSON Schema (in serialization mode).</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Properties can be useful for fields that are computed from other fields, or for fields that
+are expensive to be computed (and thus, are cached if using <code dir="auto">cached_property</code>).</p><p>However, note that Pydantic will <em>not</em> perform any additional logic on the wrapped property
+(validation, cache invalidation, etc.).</p></div></aside>
+<p>Here’s an example of the JSON schema (in serialization mode) generated for a model with a computed field:</p>
+<pre dir="ltr"><code class="language-python">from pydantic import BaseModel, computed_field
+
+
+class Box(BaseModel):
+    width: float
+    height: float
+    depth: float
+
+    @computed_field
+    @property  # (1)
+    def volume(self) -> float:
+        return self.width * self.height * self.depth
+
+
+print(Box.model_json_schema(mode='serialization'))
+"""
+{
+    'properties': {
+        'width': {'title': 'Width', 'type': 'number'},
+        'height': {'title': 'Height', 'type': 'number'},
+        'depth': {'title': 'Depth', 'type': 'number'},
+        'volume': {'readOnly': True, 'title': 'Volume', 'type': 'number'},
+    },
+    'required': ['width', 'height', 'depth', 'volume'],
+    'title': 'Box',
+    'type': 'object',
+}
+"""
+</code></pre>
+<p>Here’s an example using the <code dir="auto">model_dump</code> method with a computed field:</p>
+<div class="annotated-code astro-fypcbrun"> <figure class="code-frame code-frame-annotated astro-fypcbrun">  <pre data-annotation-block="b264" class="astro-fypcbrun"><code class="language-python astro-fypcbrun">from pydantic import BaseModel, computed_field
+
+
+class Box(BaseModel):
+    width: float
+    height: float
+    depth: float
+
+    @computed_field
+    @property  # (1)
+    def volume(self) -&gt; float:
+        return self.width * self.height * self.depth
+
+
+b = Box(width=1, height=2, depth=3)
+print(b.model_dump())
+#&gt; {&#39;width&#39;: 1.0, &#39;height&#39;: 2.0, &#39;depth&#39;: 3.0, &#39;volume&#39;: 6.0}</code></pre> </figure> <div class="annotation-popover astro-fypcbrun" id="ann-b264-1" popover="auto"> <div class="annotation-popover-content sl-markdown-content astro-fypcbrun"><p>If not specified, <a href="/docs/validation/2.10/api/pydantic/fields/#pydantic.fields.computed_field"><code>computed_field</code></a> will implicitly convert the method
+to a <code>property</code>. However, it is preferable to explicitly use the <code>@property</code> decorator
+for type checking purposes.</p>
+</div> </div> </div>
+<p>As with regular fields, computed fields can be marked as being deprecated:</p>
+<pre dir="ltr"><code class="language-python">from typing_extensions import deprecated
+
+from pydantic import BaseModel, computed_field
+
+
+class Box(BaseModel):
+    width: float
+    height: float
+    depth: float
+
+    @computed_field
+    @property
+    @deprecated("'volume' is deprecated")
+    def volume(self) -> float:
+        return self.width * self.height * self.depth
+</code></pre> </div> <div class="feedback-widget astro-wd7igsw4"> <span class="feedback-prompt astro-wd7igsw4">Was this page helpful?</span> <div class="feedback-buttons astro-wd7igsw4"> <button type="button" data-vote="thumbsUp" title="Yes, this page was helpful" class="astro-wd7igsw4"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="astro-wd7igsw4"> <path d="M7 10v12" class="astro-wd7igsw4"></path><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" class="astro-wd7igsw4"></path> </svg> </button> <button type="button" data-vote="thumbsDown" title="No, this page could be improved" class="astro-wd7igsw4"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="astro-wd7igsw4"> <path d="M17 14V2" class="astro-wd7igsw4"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" class="astro-wd7igsw4"></path> </svg> </button> </div> <span class="feedback-thanks astro-wd7igsw4" hidden>Thanks for your feedback!</span> </div><script type="module">function e(){document.querySelectorAll(`.feedback-widget`).forEach(e=>{let t=e.querySelectorAll(`button[data-vote]`),n=e.querySelector(`.feedback-thanks`);n&&(n.hidden=!0,t.forEach(e=>{e.disabled=!1,e.replaceWith(e.cloneNode(!0))}),e.querySelectorAll(`button[data-vote]`).forEach(t=>{t.addEventListener(`click`,()=>{let r=t.dataset.vote;window.flarelytics_event(r),e.querySelectorAll(`button[data-vote]`).forEach(e=>e.disabled=!0),n.hidden=!1})}))})}document.addEventListener(`astro:page-load`,e);</script> <footer class="sl-flex astro-btxovikm"> <div class="meta sl-flex astro-btxovikm">   </div> <div class="pagination-links print:hidden astro-z3guucvq" dir="ltr"> <a href="/docs/validation/2.10/concepts/experimental/" rel="prev" class="astro-z3guucvq"> <svg aria-hidden="true" class="astro-z3guucvq astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-z3guucvq"> Previous <br class="astro-z3guucvq"> <span class="link-title astro-z3guucvq">Experimental</span> </span> </a> <a href="/docs/validation/2.10/concepts/forward_annotations/" rel="next" class="astro-z3guucvq"> <svg aria-hidden="true" class="astro-z3guucvq astro-os76zgf5" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-z3guucvq"> Next <br class="astro-z3guucvq"> <span class="link-title astro-z3guucvq">Forward annotations</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div>  </div> </div>  <script type="module">if(location.hash){let e=document.querySelector(`starlight-toc nav`)?.querySelector(`a[href="${CSS.escape(location.hash)}"]`);e&&e.scrollIntoView({block:`start`,behavior:`instant`})}</script> <footer class="site-footer astro-7pllvep4"> <div class="site-footer-inner astro-7pllvep4"> <span class="astro-7pllvep4">&copy; Pydantic Services Inc. 2025 to present</span> <div class="social-links astro-7pllvep4"> <a href="https://github.com/pydantic" target="_blank" rel="noopener" title="Pydantic on GitHub" class="astro-7pllvep4"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="astro-7pllvep4"> <path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" class="astro-7pllvep4"></path> </svg> </a> <a href="https://x.com/pydantic" target="_blank" rel="noopener" title="Pydantic on X" class="astro-7pllvep4"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="astro-7pllvep4"> <path d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z" class="astro-7pllvep4"></path> </svg> </a> <a href="https://www.linkedin.com/company/pydantic/" target="_blank" rel="noopener" title="Pydantic on LinkedIn" class="astro-7pllvep4"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="astro-7pllvep4"> <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" class="astro-7pllvep4"></path> </svg> </a> <a href="https://bsky.app/profile/pydantic.dev" target="_blank" rel="noopener" title="Pydantic on Bluesky" class="astro-7pllvep4"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="astro-7pllvep4"> <path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" class="astro-7pllvep4"></path> </svg> </a> </div> </div> </footer> </body> </html>
