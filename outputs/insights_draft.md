@@ -1,6 +1,6 @@
 # Maintenance Insights Summary (Part C)
 
-*Generated from full end-to-end run (0.40 minutes).*
+*Generated from full end-to-end run (0.48 minutes).*
 
 ## Key Quantified Observations
 - **Flat/Constant Telemetry:** On EDFA `7a1d09b1-f21`, `Pump1 Current` stayed completely constant at `66.8` across all `5516` valid 5-minute bins.
