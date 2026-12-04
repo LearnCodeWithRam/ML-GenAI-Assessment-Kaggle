@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	retrieve(retrieve)
+	grade_sufficiency(grade_sufficiency)
+	recover_query(recover_query)
+	refuse_no_context(refuse_no_context)
+	generate(generate)
+	verify_groundedness(verify_groundedness)
+	finalize_answer(finalize_answer)
+	refuse_unverified(refuse_unverified)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> retrieve;
+	generate --> verify_groundedness;
+	grade_sufficiency -.-> generate;
+	grade_sufficiency -.-> recover_query;
+	grade_sufficiency -.-> refuse_no_context;
+	recover_query --> retrieve;
+	retrieve --> grade_sufficiency;
+	verify_groundedness -.-> finalize_answer;
+	verify_groundedness -.-> generate;
+	verify_groundedness -.-> refuse_unverified;
+	finalize_answer --> __end__;
+	refuse_no_context --> __end__;
+	refuse_unverified --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,100 @@
+corpus:
+  dir: "data/corpus"
+  documents:
+    python_datetime.html:
+      doc_name: "python_datetime.html"
+      library: "Python Standard Library (datetime)"
+      version: "3.12.16"
+      source_url: "https://docs.python.org/3.12/library/datetime.html"
+      parser_profile: "sphinx"
+    python_zoneinfo.html:
+      doc_name: "python_zoneinfo.html"
+      library: "Python Standard Library (zoneinfo)"
+      version: "3.12.16"
+      source_url: "https://docs.python.org/3.12/library/zoneinfo.html"
+      parser_profile: "sphinx"
+    python_io.html:
+      doc_name: "python_io.html"
+      library: "Python Standard Library (io)"
+      version: "3.12.16"
+      source_url: "https://docs.python.org/3.12/library/io.html"
+      parser_profile: "sphinx"
+    pydantic_fields.html:
+      doc_name: "pydantic_fields.html"
+      library: "Pydantic (Fields)"
+      version: "2.10"
+      source_url: "https://docs.pydantic.dev/2.10/concepts/fields/"
+      parser_profile: "starlight"
+    fastapi_query_validations.html:
+      doc_name: "fastapi_query_validations.html"
+      library: "FastAPI (Query Parameters and String Validations)"
+      version: "snapshot-2026-12-04 (FastAPI 0.139.x docs)"
+      source_url: "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
+      parser_profile: "zensical"
+
+chunking:
+  max_chunk_chars: 1400
+  min_chunk_chars: 100
+  prose_overlap_chars: 150
+  table_max_rows_per_chunk: 10
+
+storage:
+  index_dir: "data/index"
+  sqlite_filename: "chunks.db"
+  faiss_filename: "vectors.faiss"
+  metadata_filename: "manifest.json"
+
+embeddings:
+  provider: "sentence_transformers"
+  model_name: "BAAI/bge-small-en-v1.5"
+  local_files_only: true
+  normalize_embeddings: true
+  batch_size: 32
+
+llm:
+  provider: "ollama"
+  base_url: "http://127.0.0.1:11434"
+  model: "llama3.2:3b"
+  temperature: 0.0
+  num_ctx: 1536
+  num_gpu: 0
+  num_thread: 4
+  keep_alive: "15m"
+  request_timeout_s: 45.0
+  max_tokens:
+    grade: 96
+    recover: 48
+    generate: 140
+    verify: 96
+
+retrieval:
+  top_k: 5
+  recovery_top_k: 7
+  dense_weight: 0.55
+  bm25_weight: 0.45
+  recovery_dense_weight: 0.35
+  recovery_bm25_weight: 0.65
+  rrf_k: 60
+  max_context_chars: 4000
+  grade_chunk_preview_chars: 900
+  verify_max_context_chars: 2000
+  dense_candidate_multiplier: 4
+
+workflow:
+  max_retries: 1
+  max_regen: 1
+  graph_timeout_s: 60.0
+  graph_mermaid_path: "graph.mmd"
+  graph_png_path: "graph.png"
+  trace_log_path: "logs/traces.jsonl"
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  max_question_chars: 1000
+  startup_check_llm: true
+
+evaluation:
+  questions_path: "questions.jsonl"
+  results_path: "results.jsonl"
+  quote_token_overlap_threshold: 0.80
